@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Simple 3D Cube</title>
+</head>
+<body>
+  <h2>Simple 3D Cube </h2>
+
+  <!-- Inputs -->
+  Width: <input type="number" id="cubeWidth" value="100"><br>
+  Length: <input type="number" id="cubeLength" value="100"><br>
+  Height: <input type="number" id="cubeHeight" value="100"><br><br>
+
+  <button onclick="drawCube()">Draw Cube</button>
+  <br><br>
+
+  <!-- Canvas -->
+  <canvas id="cubeCanvas" width="700" height="450" style="border:1px solid black;"></canvas>
+
+  <script>
+    function drawCube() {
+      // Get values from inputs
+      let w = Number(document.getElementById("cubeWidth").value);
+      let l = Number(document.getElementById("cubeLength").value);
+      let h = Number(document.getElementById("cubeHeight").value);
+
+      let canvas = document.getElementById("cubeCanvas");
+      let ctx = canvas.getContext("2d");
+
+      // Clear canvas before drawing
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.lineWidth = 2;
+
+      // Center of canvas
+      let cx = canvas.width / 2;
+      let cy = canvas.height / 2;
+
+      // For 3D effect
+      let dx = w / 2;
+      let dz = (w + l) / 4;
+
+      // Position cube vertically
+      let topY = cy - (dz + h) / 2;
+
+      // Top points
+      let topFront = {x: cx, y: topY};
+      let topRight = {x: cx + dx, y: topY + dz/2};
+      let topBack  = {x: cx, y: topY + dz};
+      let topLeft  = {x: cx - dx, y: topY + dz/2};
+
+      // Bottom points (just move down by h)
+      let bottomFront = {x: topFront.x, y: topFront.y + h};
+      let bottomRight = {x: topRight.x, y: topRight.y + h};
+      let bottomBack  = {x: topBack.x,  y: topBack.y + h};
+      let bottomLeft  = {x: topLeft.x,  y: topLeft.y + h};
+
+      // Function to draw a shape
+      function drawShape(points) {
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        ctx.lineTo(points[1].x, points[1].y);
+        ctx.lineTo(points[2].x, points[2].y);
+        ctx.lineTo(points[3].x, points[3].y);
+        ctx.closePath();
+        ctx.stroke();
+      }
+
+      // Draw top and bottom
+      drawShape([topFront, topRight, topBack, topLeft]);
+      drawShape([bottomFront, bottomRight, bottomBack, bottomLeft]);
+
+      // Connect top to bottom
+      ctx.beginPath();
+      ctx.moveTo(topFront.x, topFront.y); ctx.lineTo(bottomFront.x, bottomFront.y);
+      ctx.moveTo(topRight.x, topRight.y); ctx.lineTo(bottomRight.x, bottomRight.y);
+      ctx.moveTo(topBack.x,  topBack.y);  ctx.lineTo(bottomBack.x,  bottomBack.y);
+      ctx.moveTo(topLeft.x,  topLeft.y);  ctx.lineTo(bottomLeft.x,  bottomLeft.y);
+      ctx.stroke();
+    }
+
+    // Draw cube when page loads
+    drawCube();
+  </script>
+</body>
+</html>
